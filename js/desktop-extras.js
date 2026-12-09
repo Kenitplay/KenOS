@@ -76,6 +76,9 @@
 
     function draw(now, dt) {
       ctx.clearRect(0, 0, w, h);
+      // Reduced motion: a slow, calm drift with no cursor effects (never a frozen screen)
+      const calm = reduceMotion();
+      const speed = calm ? 0.35 : 1;
 
       // Cursor parallax, eased
       mouse.px += (mouse.tx - mouse.px) * 0.04;
@@ -84,9 +87,9 @@
 
       // Aurora blobs
       const blobs = [
-        { x: 0.25 + Math.sin(t * 0.07) * 0.08, y: 0.35 + Math.cos(t * 0.05) * 0.08, r: 0.55, c: phase.a, a: 0.10, p: 30 },
-        { x: 0.78 + Math.cos(t * 0.06) * 0.07, y: 0.70 + Math.sin(t * 0.08) * 0.06, r: 0.50, c: phase.b, a: 0.08, p: -24 },
-        { x: 0.55 + Math.sin(t * 0.04) * 0.10, y: 0.10 + Math.cos(t * 0.06) * 0.05, r: 0.35, c: phase.a, a: 0.05, p: 16 }
+        { x: 0.25 + Math.sin(t * 0.07) * 0.08, y: 0.35 + Math.cos(t * 0.05) * 0.08, r: 0.55, c: phase.a, a: 0.17, p: 30 },
+        { x: 0.78 + Math.cos(t * 0.06) * 0.07, y: 0.70 + Math.sin(t * 0.08) * 0.06, r: 0.50, c: phase.b, a: 0.13, p: -24 },
+        { x: 0.55 + Math.sin(t * 0.04) * 0.10, y: 0.10 + Math.cos(t * 0.06) * 0.05, r: 0.35, c: phase.a, a: 0.08, p: 16 }
       ];
       blobs.forEach(b => {
         const cx = b.x * w + (mouse.px - 0.5) * b.p;
@@ -100,9 +103,9 @@
       });
 
       // Nodes
-      const step = Math.min(dt, 50) / 16.67;
-      const linkDist = 130;
-      const mouseDist = 170;
+      const step = (Math.min(dt, 50) / 16.67) * speed;
+      const linkDist = 140;
+      const mouseDist = calm ? 0 : 170;
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         n.x += n.vx * step;
@@ -128,7 +131,7 @@
           const dx = a.x - b.x, dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < linkDist * linkDist) {
-            const alpha = (1 - Math.sqrt(d2) / linkDist) * 0.16;
+            const alpha = (1 - Math.sqrt(d2) / linkDist) * 0.26;
             ctx.strokeStyle = rgba(phase.node, alpha.toFixed(3));
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -149,10 +152,10 @@
 
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        const twinkle = 0.45 + Math.sin(t * 1.3 + n.tw) * 0.25;
+        const twinkle = calm ? 0.6 : 0.55 + Math.sin(t * 1.3 + n.tw) * 0.3;
         ctx.fillStyle = rgba(phase.node, twinkle.toFixed(3));
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.r * 1.25, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -170,10 +173,7 @@
     }
 
     function start() {
-      if (running || reduceMotion() || !active()) {
-        if (reduceMotion()) draw(performance.now(), 0);
-        return;
-      }
+      if (running || !active()) return;
       running = true;
       last = 0;
       requestAnimationFrame(loop);

@@ -12,10 +12,9 @@
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0;
-  animation: wallpaperIn 1.6s ease 0.3s forwards;
+  animation: wallpaperIn 1.6s ease 0.3s both;
 }
-@keyframes wallpaperIn { to { opacity: 1; } }
+@keyframes wallpaperIn { from { opacity: 0; } }
 
 /* Time-of-day tint on the base gradient (the canvas adds the aurora on top) */
 body[data-day-phase="dawn"] .kenos-desktop { background: radial-gradient(ellipse at 30% 40%, #1d1726, #080a12 80%); }
