@@ -1,0 +1,326 @@
+{
+  "css/base.css": {
+    "mtime": 1794320244.9502683,
+    "seen": 1796819926.6821382,
+    "ast_hash": "55565282012cb121bd62f4dea415a113",
+    "semantic_hash": ""
+  },
+  "css/boot.css": {
+    "mtime": 1794320244.9502683,
+    "seen": 1796819926.682149,
+    "ast_hash": "c378078357fccf87ebb5092dfe8c5476",
+    "semantic_hash": ""
+  },
+  "css/desktop-extras.css": {
+    "mtime": 1796820237.3369253,
+    "seen": 1796820276.439681,
+    "ast_hash": "1b3ba13a9318bd0c299243c48c1f6370",
+    "semantic_hash": ""
+  },
+  "css/desktop.css": {
+    "mtime": 1794320244.9502683,
+    "seen": 1796819926.6821575,
+    "ast_hash": "fec3acda46c5604674b187ceaf92c689",
+    "semantic_hash": ""
+  },
+  "css/enhancements.css": {
+    "mtime": 1796819477.1229796,
+    "seen": 1796819926.68216,
+    "ast_hash": "87839aa2460ebf712c7dc661e356d028",
+    "semantic_hash": ""
+  },
+  "css/experience.css": {
+    "mtime": 1794320244.9513538,
+    "seen": 1796819926.6821616,
+    "ast_hash": "1372b2dff08e2603712c81e759517176",
+    "semantic_hash": ""
+  },
+  "css/extra.css": {
+    "mtime": 1794320244.9513538,
+    "seen": 1796819926.6821635,
+    "ast_hash": "6b63c1b531949941f164f313033f7440",
+    "semantic_hash": ""
+  },
+  "css/icon.css": {
+    "mtime": 1794320244.952701,
+    "seen": 1796819926.682165,
+    "ast_hash": "064aa2fe13bfee7af750773b0c2ad4e4",
+    "semantic_hash": ""
+  },
+  "css/main.css": {
+    "mtime": 1794320244.952701,
+    "seen": 1796819926.6821663,
+    "ast_hash": "40f877efa9d32bbfebd86d45c3da703b",
+    "semantic_hash": ""
+  },
+  "css/motion.css": {
+    "mtime": 1796819477.1234999,
+    "seen": 1796819926.6821678,
+    "ast_hash": "12221dc56066753fafbe4f1091e8715b",
+    "semantic_hash": ""
+  },
+  "css/normal-site.css": {
+    "mtime": 1794320244.952701,
+    "seen": 1796819926.6821692,
+    "ast_hash": "bbb0afc6591a0411c6cc9a93a1728d4c",
+    "semantic_hash": ""
+  },
+  "css/project.css": {
+    "mtime": 1794320244.952701,
+    "seen": 1796819926.6821709,
+    "ast_hash": "d298f57b1b8c8bcbdbd97408482ddfb2",
+    "semantic_hash": ""
+  },
+  "css/taskbar.css": {
+    "mtime": 1794320244.952701,
+    "seen": 1796819926.6821723,
+    "ast_hash": "c7080e1aa03de03527ee519263498236",
+    "semantic_hash": ""
+  },
+  "css/transition.css": {
+    "mtime": 1794320699.69423,
+    "seen": 1796819926.682174,
+    "ast_hash": "ffa912074e32ef69654200b59581d4db",
+    "semantic_hash": ""
+  },
+  "css/window.css": {
+    "mtime": 1794320244.9554977,
+    "seen": 1796819926.6821754,
+    "ast_hash": "7355538bd840882593639aa7e0fb779a",
+    "semantic_hash": ""
+  },
+  "js/calendar.js": {
+    "mtime": 1794320244.9580097,
+    "seen": 1796819926.682177,
+    "ast_hash": "9b6f9a46e758d8dad60989b8014176cf",
+    "semantic_hash": ""
+  },
+  "js/component.js": {
+    "mtime": 1796819602.726901,
+    "seen": 1796819926.6821783,
+    "ast_hash": "34cd0921217fea442bdb8883c24faade",
+    "semantic_hash": ""
+  },
+  "js/desktop-extras.js": {
+    "mtime": 1796820227.2266388,
+    "seen": 1796820276.4397013,
+    "ast_hash": "ca5fc38bc57193bd010df42015a774d4",
+    "semantic_hash": ""
+  },
+  "js/github.js": {
+    "mtime": 1794320244.9607968,
+    "seen": 1796819926.6821814,
+    "ast_hash": "d63f004a1be060df91ac9f201121dd07",
+    "semantic_hash": ""
+  },
+  "js/layout.js": {
+    "mtime": 1796819477.130016,
+    "seen": 1796819926.682183,
+    "ast_hash": "8905f257603ea41f7690b794b4ddee5b",
+    "semantic_hash": ""
+  },
+  "js/sound.js": {
+    "mtime": 1796819477.130016,
+    "seen": 1796819926.6821842,
+    "ast_hash": "3779a50a193c45a4b4ed7d69fc4a77e0",
+    "semantic_hash": ""
+  },
+  "js/terminal.js": {
+    "mtime": 1796819508.4596915,
+    "seen": 1796819926.6821856,
+    "ast_hash": "4b0cba99d2769ba8ab85388bdd17d8d6",
+    "semantic_hash": ""
+  },
+  "html/certificates-component.html": {
+    "mtime": 1796819477.124508,
+    "seen": 1796819926.6821878,
+    "ast_hash": "05fca33d2acad90c639c5ca01a84f59b",
+    "semantic_hash": ""
+  },
+  "html/contact-component.html": {
+    "mtime": 1796819477.1255093,
+    "seen": 1796819926.6821892,
+    "ast_hash": "e9c25ff284edae1b199f49d3da307d89",
+    "semantic_hash": ""
+  },
+  "html/experience-component.html": {
+    "mtime": 1796819477.1255093,
+    "seen": 1796819926.6821911,
+    "ast_hash": "13b13bc416b4b6b67fdf745016f8c38e",
+    "semantic_hash": ""
+  },
+  "html/projects-component.html": {
+    "mtime": 1796819477.1265051,
+    "seen": 1796819926.6821926,
+    "ast_hash": "c71a8973b2a0877db0436005c589c2ad",
+    "semantic_hash": ""
+  },
+  "html/tools-component.html": {
+    "mtime": 1794320244.9554977,
+    "seen": 1796819926.6821942,
+    "ast_hash": "f45e41e4e54c8c587ae14e0d2be81cb3",
+    "semantic_hash": ""
+  },
+  "html/whoami-component.html": {
+    "mtime": 1794320244.9580097,
+    "seen": 1796819926.6821957,
+    "ast_hash": "92912ceae473760bf8001549e44374a6",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1796819612.9780536,
+    "seen": 1796819926.6821976,
+    "ast_hash": "5097b3857432f925090882d5946e3238",
+    "semantic_hash": ""
+  },
+  "assets/Resume.pdf": {
+    "mtime": 1794320244.9438753,
+    "seen": 1796819926.6821988,
+    "ast_hash": "feffee88855355e6ec61d39e541147bf",
+    "semantic_hash": ""
+  },
+  "assets/Five-Nights-With-Springtrap_434461.png": {
+    "mtime": 1794320244.9383588,
+    "seen": 1796819926.6822004,
+    "ast_hash": "e237d44681c3cb2e982558e997f74670",
+    "semantic_hash": ""
+  },
+  "assets/Five-Nights-With-Springtrap_434461.webp": {
+    "mtime": 1796819477.112915,
+    "seen": 1796819926.6822016,
+    "ast_hash": "6328b9431d26bfe30bc3cdabf22a79dd",
+    "semantic_hash": ""
+  },
+  "assets/Fruitvision.png": {
+    "mtime": 1794320244.9383588,
+    "seen": 1796819926.6822028,
+    "ast_hash": "c36f6787305915284f6428b5dfcf88ee",
+    "semantic_hash": ""
+  },
+  "assets/Fruitvision.webp": {
+    "mtime": 1796819477.1144264,
+    "seen": 1796819926.6822045,
+    "ast_hash": "75c069169d60429f617d0407973b56d5",
+    "semantic_hash": ""
+  },
+  "assets/ReoMobile.png": {
+    "mtime": 1794320244.9428718,
+    "seen": 1796819926.6822057,
+    "ast_hash": "b1725e026e18cd170606ce93cf18f202",
+    "semantic_hash": ""
+  },
+  "assets/ReoMobile.webp": {
+    "mtime": 1796819477.1144264,
+    "seen": 1796819926.6822069,
+    "ast_hash": "0b3de46d4acddfa006da6742d05ba37f",
+    "semantic_hash": ""
+  },
+  "assets/SyncSched.png": {
+    "mtime": 1794320244.9438753,
+    "seen": 1796819926.6822085,
+    "ast_hash": "346d92a6b50fcb458280cb546bcd7ba9",
+    "semantic_hash": ""
+  },
+  "assets/SyncSched.webp": {
+    "mtime": 1796819477.115434,
+    "seen": 1796819926.6822097,
+    "ast_hash": "b0e89c89ece8085377be8895cabebc10",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Bluecode Hackathon 2025.png": {
+    "mtime": 1775740758.0,
+    "seen": 1796819926.6822116,
+    "ast_hash": "03d8f0794b0f1d6022a0cd82fe79cbab",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Bluecode Hackathon 2025.webp": {
+    "mtime": 1796819477.11694,
+    "seen": 1796819926.6822128,
+    "ast_hash": "9ff2281a48df9fad0932ed62db947e9e",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Google DevFest 2024.png": {
+    "mtime": 1794322134.0,
+    "seen": 1796819926.6822143,
+    "ast_hash": "3fe5998d89b65d9810da98da1f308e72",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Google DevFest 2024.webp": {
+    "mtime": 1796819477.1179466,
+    "seen": 1796819926.6822155,
+    "ast_hash": "45e0ee5dce4013aee90b2b4341e0826b",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Google DevFest 2025.png": {
+    "mtime": 1794322154.0,
+    "seen": 1796819926.6822171,
+    "ast_hash": "3cc108fdaae0d12a1c838d85a528a6c4",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Google DevFest 2025.webp": {
+    "mtime": 1796819477.1189513,
+    "seen": 1796819926.682219,
+    "ast_hash": "b2640ec3fc7cd2f85e957c212243d771",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Google IO Extended 2024.png": {
+    "mtime": 1794322161.0,
+    "seen": 1796819926.6822205,
+    "ast_hash": "e0d11d85a4354ec227b76495df87e705",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Google IO Extended 2024.webp": {
+    "mtime": 1796819477.1189513,
+    "seen": 1796819926.682222,
+    "ast_hash": "2eaec14ad77e3c17ca439ce77bcc200b",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Google IO Extended 2025.png": {
+    "mtime": 1794321333.8466096,
+    "seen": 1796819926.6822233,
+    "ast_hash": "0681b552fca023ece6fb586480f75616",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Google IO Extended 2025.webp": {
+    "mtime": 1796819477.1199522,
+    "seen": 1796819926.682225,
+    "ast_hash": "b07d73bb230c96dd443150d4ef9a7598",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Road To DevFest 2025.png": {
+    "mtime": 1794322145.0,
+    "seen": 1796819926.6822267,
+    "ast_hash": "d62d417d7b4b87321b8dc9c378d91418",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Road To DevFest 2025.webp": {
+    "mtime": 1796819477.1209524,
+    "seen": 1796819926.6822278,
+    "ast_hash": "9c93905bada633a95c49477085634156",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Scientific Computing With Python.png": {
+    "mtime": 1783708487.4308858,
+    "seen": 1796819926.68223,
+    "ast_hash": "df920338a1d966277a14ba835061e478",
+    "semantic_hash": ""
+  },
+  "assets/certificates/Scientific Computing With Python.webp": {
+    "mtime": 1796819477.1209524,
+    "seen": 1796819926.6822312,
+    "ast_hash": "e649a14ec6c07eedee04079900881b50",
+    "semantic_hash": ""
+  },
+  "assets/weedhub.png": {
+    "mtime": 1794320244.9493926,
+    "seen": 1796819926.6822329,
+    "ast_hash": "88cf58fde2fedf42f4d238f92743b323",
+    "semantic_hash": ""
+  },
+  "assets/weedhub.webp": {
+    "mtime": 1796819477.1224573,
+    "seen": 1796819926.682234,
+    "ast_hash": "21abd268ce7feb0f8811df71b707c6fb",
+    "semantic_hash": ""
+  }
+}
