@@ -425,8 +425,9 @@
     win.style.display = 'flex';
     win.classList.remove('fullscreen');
     bringToFront(win);
-    const closeBtn = win.querySelector('#closeWindowBtn');
-    if (closeBtn) closeBtn.focus({ preventScroll: true });
+    // Apps like the terminal mark the element that should take focus
+    const focusTarget = win.querySelector('[data-autofocus]') || win.querySelector('#closeWindowBtn');
+    if (focusTarget) setTimeout(() => focusTarget.focus({ preventScroll: true }), 0);
   }
 
   const loading = {};
@@ -436,8 +437,12 @@
       return;
     }
     if (loading[iconId]) return; // ignore repeat clicks while fetching
+    // Built-in apps (e.g. the terminal) provide a factory instead of an HTML file
+    const source = typeof url === 'function'
+      ? (cb => cb(url()))
+      : (cb => loadComponent(url, cb));
     loading[iconId] = true;
-    loadComponent(url, element => {
+    source(element => {
       loading[iconId] = false;
       windows[iconId] = element;
       container.appendChild(element);
@@ -452,7 +457,13 @@
     toolsIcon: 'html/tools-component.html',
     whoamiIcon: 'html/whoami-component.html',
     certificatesIcon: 'html/certificates-component.html',
-    contactIcon: 'html/contact-component.html'
+    contactIcon: 'html/contact-component.html',
+    terminalIcon: () => window.KenOSTerminal.create()
+  };
+
+  // Lets the start menu and terminal open apps by id
+  window.KenOSWindows = {
+    open: id => windowComponents[id] && openWindow(id, windowComponents[id])
   };
 
   Object.keys(windowComponents).forEach(iconId => {

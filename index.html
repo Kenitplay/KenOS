@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="css/transition.css" />
   <link rel="stylesheet" href="css/enhancements.css" />
   <link rel="stylesheet" href="css/motion.css" />
+  <link rel="stylesheet" href="css/desktop-extras.css" />
 </head>
 
 <body class="layout-desktop">
@@ -242,6 +243,12 @@
     <div class="desktop-icon" role="link" tabindex="0" aria-label="Open resume PDF (new tab)" data-href="assets/Resume.pdf">
       <div class="icon-box"><i class="fas fa-file-pdf"></i></div>
       <span class="icon-label">~/resume</span>
+    </div>
+
+    <!-- Terminal Icon -->
+    <div class="desktop-icon" id="terminalIcon" role="button" tabindex="0" aria-label="Open terminal" onclick="handleIconClick('terminalIcon')">
+      <div class="icon-box"><i class="fas fa-terminal"></i></div>
+      <span class="icon-label">~/terminal</span>
     </div>
 
     <!-- MOBILE CALENDAR WIDGET (hidden on phones via CSS) -->
@@ -1147,6 +1154,8 @@
   <script src="js/calendar.js"></script>
   <script src="js/github.js"></script>
   <script src="js/layout.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/desktop-extras.js"></script>
 
   <!-- ========== DRAG & DROP + RESET SCRIPT ========== -->
   <script>

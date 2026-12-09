@@ -1,0 +1,401 @@
+/* ============================================================
+   KenOS desktop extras: live wallpaper, start menu,
+   "now building" GitHub widget, terminal app
+   ============================================================ */
+
+/* ---------- Live wallpaper ---------- */
+.kenos-wallpaper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: wallpaperIn 1.6s ease 0.3s forwards;
+}
+@keyframes wallpaperIn { to { opacity: 1; } }
+
+/* Time-of-day tint on the base gradient (the canvas adds the aurora on top) */
+body[data-day-phase="dawn"] .kenos-desktop { background: radial-gradient(ellipse at 30% 40%, #1d1726, #080a12 80%); }
+body[data-day-phase="dusk"] .kenos-desktop { background: radial-gradient(ellipse at 30% 40%, #1c1424, #070912 80%); }
+body[data-day-phase="night"] .kenos-desktop { background: radial-gradient(ellipse at 30% 40%, #0e1230, #05070f 80%); }
+
+/* ---------- Start menu triggers ---------- */
+.finder-pill.start-trigger {
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.finder-pill.start-trigger:hover {
+  background: rgba(0, 212, 255, 0.1) !important;
+  border-color: rgba(0, 212, 255, 0.22);
+  box-shadow: 0 0 22px rgba(0, 212, 255, 0.12);
+}
+.finder-pill.start-trigger:active { transform: scale(0.95); }
+.finder-pill.start-trigger[aria-expanded="true"] {
+  background: rgba(0, 212, 255, 0.14) !important;
+  border-color: rgba(0, 212, 255, 0.35);
+}
+.finder-pill.start-trigger[aria-expanded="true"] .fa-microchip { animation: chipSpin 0.6s ease; }
+@keyframes chipSpin { from { transform: rotate(-90deg) scale(0.7); } to { transform: none; } }
+
+/* ---------- Start menu ---------- */
+.start-menu {
+  position: fixed;
+  left: 12px;
+  bottom: 78px;
+  width: min(392px, calc(100vw - 24px));
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  z-index: 20000;
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(7, 16, 28, 0.9);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(0, 212, 255, 0.14);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(0, 212, 255, 0.08);
+  font-family: 'Courier New', monospace;
+  color: #cdefff;
+  transform-origin: 24px calc(100% + 20px);
+}
+.start-menu[hidden] { display: none; }
+.start-menu.is-open { animation: smIn 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; }
+.start-menu.is-closing { animation: smOut 0.18s ease both; }
+@keyframes smIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.94); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes smOut { to { opacity: 0; transform: translateY(10px) scale(0.97); } }
+
+.sm-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.08);
+}
+.sm-avatar {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: #00d4ff;
+  background: radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.25), rgba(0, 212, 255, 0.05));
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.18);
+}
+.sm-who { min-width: 0; }
+.sm-greet { font-size: 11px; color: rgba(153, 221, 255, 0.55); letter-spacing: 0.5px; }
+.sm-name { font-size: 16px; font-weight: 700; color: #00d4ff; }
+.sm-role { font-size: 11px; color: #7fe7ff; opacity: 0.8; line-height: 1.35; }
+
+.sm-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(0, 212, 255, 0.05);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  color: rgba(0, 212, 255, 0.6);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sm-search:focus-within {
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+.sm-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: #e6f9ff;
+  font: inherit;
+  font-size: 13px;
+}
+.sm-search input::placeholder { color: rgba(153, 221, 255, 0.4); }
+
+.sm-section-label {
+  margin: 14px 2px 8px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(153, 221, 255, 0.45);
+}
+.sm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.sm-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 6px 10px;
+  border-radius: 12px;
+  background: rgba(0, 212, 255, 0.03);
+  border: 1px solid transparent;
+  color: #bfeeff;
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.start-menu.is-open .sm-app { animation: smTileIn 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; animation-delay: calc(60ms + var(--i, 0) * 28ms); }
+@keyframes smTileIn { from { opacity: 0; transform: translateY(10px) scale(0.9); } }
+.sm-app[hidden] { display: none; }
+.sm-app:hover,
+.sm-app:focus-visible {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: rgba(0, 212, 255, 0.25);
+  transform: translateY(-2px);
+  outline: none;
+}
+.sm-app:active { transform: scale(0.95); }
+.sm-app-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: #00d4ff;
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.14);
+  transition: box-shadow 0.15s ease;
+}
+.sm-app:hover .sm-app-icon { box-shadow: 0 0 18px rgba(0, 212, 255, 0.3); }
+.sm-ext {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 8px;
+  color: rgba(153, 221, 255, 0.4);
+}
+.sm-empty {
+  padding: 18px 0;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(153, 221, 255, 0.5);
+}
+
+.sm-foot {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 212, 255, 0.08);
+}
+.sm-act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(191, 238, 255, 0.8);
+  font: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.sm-act i { font-size: 15px; color: #00d4ff; }
+.sm-act:hover,
+.sm-act:focus-visible { background: rgba(0, 212, 255, 0.08); color: #e6f9ff; outline: none; border-color: rgba(0, 212, 255, 0.2); }
+.sm-power i { color: #ff6b6b; }
+.sm-power:hover { background: rgba(255, 107, 107, 0.1); border-color: rgba(255, 107, 107, 0.25); }
+
+/* Restart: fade the whole screen to black before reloading */
+body.kenos-restarting::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 100000;
+  animation: restartFade 0.6s ease forwards;
+}
+@keyframes restartFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- "Now building" GitHub widget ---------- */
+.gh-widget {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  width: 340px;
+  z-index: 100;
+  display: none;
+  padding: 12px 16px 12px;
+  border-radius: 14px;
+  background: rgba(8, 18, 30, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 212, 255, 0.08);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(0, 212, 255, 0.05);
+  font-family: 'Courier New', monospace;
+  color: #cdefff;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, opacity 0.6s ease;
+  animation: ghIn 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) 0.4s both;
+}
+@keyframes ghIn { from { opacity: 0; transform: translateY(-10px); } }
+.gh-widget:hover {
+  color: #cdefff;
+  border-color: rgba(0, 212, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 212, 255, 0.08);
+}
+/* Only where it fits above the (tall, vertically centred) calendar without touching the icon row */
+@media (min-width: 1360px) and (min-height: 820px) {
+  body.layout-desktop .gh-widget { display: block; }
+}
+/* Stay hidden until the desktop has booted */
+.kenos-desktop:not(.visible) ~ .gh-widget { opacity: 0; visibility: hidden; }
+
+.gh-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(153, 221, 255, 0.55);
+}
+.gh-head .fa-github { font-size: 14px; color: #00d4ff; }
+.gh-live {
+  margin-left: auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00ff88;
+  box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.6);
+  animation: ghPulse 2.2s ease-out infinite;
+}
+@keyframes ghPulse { 70% { box-shadow: 0 0 0 8px rgba(0, 255, 136, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); } }
+.gh-repo {
+  margin-top: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #00d4ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gh-msg {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #bfeeff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gh-meta {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: rgba(153, 221, 255, 0.5);
+}
+.gh-meta:empty { display: none; }
+.gh-lang::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #ffd166;
+  vertical-align: 0;
+}
+.gh-skel {
+  display: block;
+  height: 12px;
+  width: 70%;
+  margin: 4px 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.06), rgba(0, 212, 255, 0.16), rgba(0, 212, 255, 0.06));
+  background-size: 200% 100%;
+  animation: ghSkel 1.2s linear infinite;
+}
+.gh-skel.short { width: 45%; height: 10px; }
+@keyframes ghSkel { to { background-position: -200% 0; } }
+
+/* ---------- Terminal app ---------- */
+.terminal-window { background: rgba(4, 10, 16, 0.96) !important; }
+.terminal-window .window-header .fa-terminal { color: #00ff88; }
+.terminal-body {
+  position: relative;
+  padding: 14px 16px 16px !important;
+  font-family: 'Cascadia Code', 'Fira Code', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cfe9f5;
+  cursor: text;
+  user-select: text;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px);
+}
+.term-row { white-space: pre-wrap; word-break: break-word; min-height: 1.55em; }
+.term-row a { color: #66e0ff; text-decoration: underline; text-underline-offset: 2px; }
+.term-line { display: flex; align-items: center; gap: 8px; margin: 0; cursor: text; }
+.term-prompt { color: #00ff88; white-space: nowrap; }
+.term-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: #ffffff;
+  font: inherit;
+  caret-color: #00ff88;
+  padding: 0;
+}
+.t-accent { color: #00d4ff; font-weight: 700; }
+.t-ok { color: #00ff88; }
+.t-err { color: #ff6b6b; }
+.t-dim { color: rgba(153, 221, 255, 0.5); }
+.t-cmd { color: #ffd166; }
+.t-key { color: #00d4ff; display: inline-block; min-width: 7ch; }
+.t-text { color: #cfe9f5; }
+.t-dir { color: #66e0ff; font-weight: 700; }
+.t-exe { color: #00ff88; }
+.t-file { color: #ffd166; }
+.t-link { color: #a78bfa; }
+.t-art { color: #00d4ff; text-shadow: 0 0 8px rgba(0, 212, 255, 0.5); }
+.t-swatch { display: inline-block; width: 18px; height: 10px; margin-right: 3px; border-radius: 2px; }
+.term-matrix {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.term-matrix.on { opacity: 1; }
+
+/* ---------- Web mode / small screens ---------- */
+body.layout-normal .start-menu,
+body.layout-normal .gh-widget,
+body.layout-normal .kenos-wallpaper { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kenos-wallpaper,
+  .gh-widget,
+  .start-menu.is-open,
+  .start-menu.is-open .sm-app { animation: calmFade 0.2s ease both !important; }
+  .start-menu.is-closing { animation: none !important; }
+  .gh-live,
+  .gh-skel { animation: none; }
+}
