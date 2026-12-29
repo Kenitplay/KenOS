@@ -1,0 +1,13 @@
+{
+  "name": "kenos-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "KenOS interactive desktop-style portfolio",
+  "scripts": {
+    "dev": "serve . -l 8080 --no-clipboard",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "serve": "^14.2.5"
+  }
+}

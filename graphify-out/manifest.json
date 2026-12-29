@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "html/projects-component.html": {
-    "mtime": 1796819477.1265051,
-    "seen": 1796819926.6821926,
-    "ast_hash": "c71a8973b2a0877db0436005c589c2ad",
+    "mtime": 1798549958.007093,
+    "seen": 1798549966.7157536,
+    "ast_hash": "d4d7f59158887839832656729be47d66",
     "semantic_hash": ""
   },
   "html/tools-component.html": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796819612.9780536,
-    "seen": 1796819926.6821976,
-    "ast_hash": "5097b3857432f925090882d5946e3238",
+    "mtime": 1798549958.007093,
+    "seen": 1798549966.715758,
+    "ast_hash": "39f0d049ea8b54000e09f859238851b5",
     "semantic_hash": ""
   },
   "assets/Resume.pdf": {
@@ -321,6 +321,18 @@
     "mtime": 1796819477.1224573,
     "seen": 1796819926.682234,
     "ast_hash": "21abd268ce7feb0f8811df71b707c6fb",
+    "semantic_hash": ""
+  },
+  "assets/RootAccess.png": {
+    "mtime": 1798549931.7768478,
+    "seen": 1798549966.7157686,
+    "ast_hash": "ea5b5416556cf634bc8adf6ad90f9619",
+    "semantic_hash": ""
+  },
+  "assets/RootAccess.webp": {
+    "mtime": 1798549930.350037,
+    "seen": 1798549966.71577,
+    "ast_hash": "753760afecc52b2eaef0dbee743978e6",
     "semantic_hash": ""
   }
 }
