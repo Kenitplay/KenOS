@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "html/projects-component.html": {
-    "mtime": 1798549958.007093,
-    "seen": 1798549966.7157536,
-    "ast_hash": "d4d7f59158887839832656729be47d66",
+    "mtime": 1798550379.456537,
+    "seen": 1798550385.0543585,
+    "ast_hash": "bcacc5be6df1a86c0ef6ad07b95ef85f",
     "semantic_hash": ""
   },
   "html/tools-component.html": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1798549958.007093,
-    "seen": 1798549966.715758,
-    "ast_hash": "39f0d049ea8b54000e09f859238851b5",
+    "mtime": 1798550379.456537,
+    "seen": 1798550385.0543635,
+    "ast_hash": "5e21d86e273c23300b8a8907bb903ee4",
     "semantic_hash": ""
   },
   "assets/Resume.pdf": {
@@ -333,6 +333,18 @@
     "mtime": 1798549930.350037,
     "seen": 1798549966.71577,
     "ast_hash": "753760afecc52b2eaef0dbee743978e6",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1798550113.766155,
+    "seen": 1798550327.0362973,
+    "ast_hash": "6b3f774bd6ad39548f05accf92c239d8",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1798550125.7861235,
+    "seen": 1798550327.0363536,
+    "ast_hash": "1921ccf0eac5204c7f5d2616124de8a9",
     "semantic_hash": ""
   }
 }

@@ -1,16 +1,17 @@
-# Graph Report - KenOS  (2026-12-09)
+# Graph Report - KenOS  (2026-12-29)
 
 ## Corpus Check
-- 22 files · ~32,338 words
+- 23 files · ~32,525 words
 - Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 1 file(s) not represented in the graph (top: (none) 1)
 
 ## Summary
-- 104 nodes · 179 edges · 10 communities (7 shown, 3 thin omitted)
+- 115 nodes · 190 edges · 8 communities (5 shown, 3 thin omitted)
 - Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3bd03b84`
+- Built from commit: `68eb586a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,36 +22,27 @@
 - create
 - calendar.js
 - sound.js
-- tone
-- ready
-- click
+- package.json
 
 ## God Nodes (most connected - your core abstractions)
 1. `tone()` - 13 edges
 2. `click()` - 9 edges
 3. `switchModeWithTransition()` - 7 edges
 4. `ready()` - 7 edges
-5. `bootFrame()` - 6 edges
-6. `finishBoot()` - 6 edges
+5. `finishBoot()` - 6 edges
+6. `bootFrame()` - 6 edges
 7. `runBoot()` - 6 edges
 8. `whoosh()` - 6 edges
 9. `load()` - 5 edges
 10. `screenClass()` - 5 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `ready()` --calls--> `getCtx()`  [EXTRACTED]
-  js/sound.js → js/sound.js  _Bridges community 5 → community 7_
-- `resetStart()` --calls--> `whoosh()`  [EXTRACTED]
-  js/sound.js → js/sound.js  _Bridges community 6 → community 7_
-- `bootStep()` --calls--> `tone()`  [EXTRACTED]
-  js/sound.js → js/sound.js  _Bridges community 6 → community 8_
-- `click()` --calls--> `getNoise()`  [EXTRACTED]
-  js/sound.js → js/sound.js  _Bridges community 7 → community 8_
+- None detected - all connections are within the same source files.
 
 ## Import Cycles
 - None detected.
 
-## Communities (10 total, 3 thin omitted)
+## Communities (8 total, 3 thin omitted)
 
 ### Community 0 - "layout.js"
 Cohesion: 0.17
@@ -65,20 +57,12 @@ Cohesion: 0.19
 Nodes (17): active(), ago(), cacheGet(), cacheSet(), close(), dayPhase(), draw(), launch() (+9 more)
 
 ### Community 5 - "sound.js"
-Cohesion: 0.36
-Nodes (5): canPlay(), getCtx(), muted(), setMuted(), unlock()
+Cohesion: 0.16
+Nodes (24): blip(), boot(), bootExit(), bootStep(), canPlay(), chatter(), click(), confirm() (+16 more)
 
-### Community 6 - "tone"
-Cohesion: 0.29
-Nodes (7): blip(), boot(), chatter(), confirm(), resetStart(), tone(), windowClose()
-
-### Community 7 - "ready"
-Cohesion: 0.40
-Nodes (6): bootExit(), getNoise(), humStart(), powerOn(), ready(), whoosh()
-
-### Community 8 - "click"
-Cohesion: 0.33
-Nodes (6): bootStep(), click(), pop(), step(), type(), windowOpen()
+### Community 6 - "package.json"
+Cohesion: 0.20
+Nodes (10): description, devDependencies, serve@^14.2.5, name, private, scripts, dev, start (+2 more)
 
 ## Knowledge Gaps
 - **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -86,7 +70,5 @@ Nodes (6): bootStep(), click(), pop(), step(), type(), windowOpen()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `tone()` connect `tone` to `click`, `sound.js`, `ready`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `bootFrame()` (e.g. with `finishBoot()` and `runBoot()`) actually correct?**
-  _`bootFrame()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 3 inferred relationships involving `finishBoot()` (e.g. with `bootFrame()` and `powerOnFromKey()`) actually correct?**
+  _`finishBoot()` has 3 INFERRED edges - model-reasoned connections that need verification._
