@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "html/projects-component.html": {
-    "mtime": 1798550379.456537,
-    "seen": 1798550385.0543585,
-    "ast_hash": "bcacc5be6df1a86c0ef6ad07b95ef85f",
+    "mtime": 1798812949.853853,
+    "seen": 1798812984.0243068,
+    "ast_hash": "5a9a5c96241145b40b146816c19af50b",
     "semantic_hash": ""
   },
   "html/tools-component.html": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1798550379.456537,
-    "seen": 1798550385.0543635,
-    "ast_hash": "5e21d86e273c23300b8a8907bb903ee4",
+    "mtime": 1798812949.8528473,
+    "seen": 1798812984.0243115,
+    "ast_hash": "a69636bd5dfd77b06de0dda2efec10fc",
     "semantic_hash": ""
   },
   "assets/Resume.pdf": {
@@ -339,6 +339,54 @@
     "mtime": 1798550113.766155,
     "seen": 1798550327.0362973,
     "ast_hash": "6b3f774bd6ad39548f05accf92c239d8",
+    "semantic_hash": ""
+  },
+  "assets/ComeAndRead.png": {
+    "mtime": 1798812735.974589,
+    "seen": 1798812984.0243144,
+    "ast_hash": "683cc0800e1dcfe0953e5e77a1db4bad",
+    "semantic_hash": ""
+  },
+  "assets/ComeAndRead.webp": {
+    "mtime": 1798812775.7219396,
+    "seen": 1798812984.0243158,
+    "ast_hash": "51fdbdaa85d1a94152337ae2ff44ed44",
+    "semantic_hash": ""
+  },
+  "assets/DueTrack.png": {
+    "mtime": 1798812746.9389424,
+    "seen": 1798812984.0243173,
+    "ast_hash": "5ab7036bad19b88aaec77d667e3b7e2e",
+    "semantic_hash": ""
+  },
+  "assets/DueTrack.webp": {
+    "mtime": 1798812775.8822496,
+    "seen": 1798812984.0243187,
+    "ast_hash": "323455e688a9ed29b03412f4716354fd",
+    "semantic_hash": ""
+  },
+  "assets/IronTide.png": {
+    "mtime": 1798812738.4291658,
+    "seen": 1798812984.0243254,
+    "ast_hash": "9becd5f72f3488147a5fdf68785fdb32",
+    "semantic_hash": ""
+  },
+  "assets/IronTide.webp": {
+    "mtime": 1798812775.8131194,
+    "seen": 1798812984.0243263,
+    "ast_hash": "64600c229dcf7d49e61200be19c0a6e0",
+    "semantic_hash": ""
+  },
+  "assets/The-Twelfth-Hour.png": {
+    "mtime": 1798812705.2255287,
+    "seen": 1798812984.0243354,
+    "ast_hash": "773686e77838bd44235eed334c8257a7",
+    "semantic_hash": ""
+  },
+  "assets/The-Twelfth-Hour.webp": {
+    "mtime": 1798812776.1333203,
+    "seen": 1798812984.0243363,
+    "ast_hash": "925d5fc1c360b5ba7fa900a68ef4984c",
     "semantic_hash": ""
   },
   "package-lock.json": {
